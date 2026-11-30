@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>北海道旅行攻略 · 2027.1.20–24</title>
+<style>
+  :root{
+    --bg:#f2f5f9; --card:#ffffff; --ink:#17202e; --muted:#64748b;
+    --accent:#2563eb; --accent-soft:#dbeafe; --line:#e3e8ef;
+    --good:#16a34a; --warn:#b45309; --warn-bg:#fef3e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1526; --card:#1b2436; --ink:#e6ecf5; --muted:#8fa0b5;
+      --accent:#7aa5ff; --accent-soft:#223253; --line:#2c3850;
+      --good:#4ade80; --warn:#fbbf24; --warn-bg:#3a2f18;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1526; --card:#1b2436; --ink:#e6ecf5; --muted:#8fa0b5;
+    --accent:#7aa5ff; --accent-soft:#223253; --line:#2c3850;
+    --good:#4ade80; --warn:#fbbf24; --warn-bg:#3a2f18;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 40px}
+  header{padding:24px 4px 8px}
+  header h1{font-size:24px;margin:0 0 6px;letter-spacing:.5px}
+  header .sub{color:var(--muted);font-size:13px}
+  .pill{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin:8px 4px 0 0}
+  nav{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  nav button{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);
+    padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;
+  }
+  nav button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .panel{display:none;animation:fade .18s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+  .card h3{margin:0 0 8px;font-size:15px}
+  .note{background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0}
+  .note b{color:var(--warn)}
+  .muted{color:var(--muted);font-size:12.5px}
+  .prog{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
+  .prog .bar{flex:1;height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+  .prog .fill{height:100%;background:var(--good);width:0;transition:width .25s}
+  .prog .num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  label.item{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+  label.item:last-child{border-bottom:none}
+  label.item input{width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:var(--good)}
+  label.item .t{font-variant-numeric:tabular-nums;color:var(--accent);font-size:13px;flex:0 0 82px;font-weight:600}
+  label.item .x{flex:1;font-size:14px}
+  label.item.done .x{text-decoration:line-through;color:var(--muted)}
+  .item.plain{padding:8px 2px}
+  .item.plain .x{font-size:13.5px}
+  .grp{margin:16px 0 4px;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.5px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .reset{float:right;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:inherit}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0 0;line-height:1.7}
+  h2.daytitle{font-size:20px;margin:18px 0 2px}
+  .daytheme{color:var(--muted);font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>北海道 5 天 4 夜自由行</h1>
+    <div class="sub">2027 年 1 月 20–24 日 · 札幌狸小路民宿 · 每天往返札幌</div>
+    <div><span class="pill">¥ 均为日元</span><span class="pill">1 元 ≈ 20 日元</span><span class="pill">不吃烤羊肉</span></div>
+  </header>
+
+  <nav id="tabs"></nav>
+  <main id="content"></main>
+
+  <footer>
+    行程点可点选打勾，进度自动保存在本机浏览器。<br>
+    时间为整理时信息，出发前请核对官方最新营业时间 / 亮灯日程 / 列车时刻。
+  </footer>
+</div>
+
+<script>
+const DAYS = [
+  {id:"d1", date:"1/20（三）", title:"Day 1 · 札幌轻逛", theme:"落地日，安排轻松", items:[
+    {t:"10:00–12:00", x:"落地新千岁 → JR快速エアポート → 札幌站（¥1,150）→ 狸小路民宿放行李"},
+    {t:"12:30–14:30", x:"大通公园 / 电视塔一带轻逛 + 午餐"},
+    {t:"14:40–16:30", x:"THE GARDEN 电视塔3F 下午茶（季节芭菲 ¥750）"},
+    {t:"16:30–18:30", x:"狸小路 / 大通逛逛"},
+    {t:"18:30–19:30", x:"晚餐：汤咖喱（GARAKU / 奥芝商店，约 ¥1,500）"},
+    {t:"21:00–22:30", x:"北のたまゆら 桑園 泡天然温泉（¥550，开到凌晨1点）"},
+    {t:"23:00", x:"回民宿睡觉"}
+  ], note:"去桑園：狸小路 → JR札幌站 → 坐JR一站到「桑園」→ 步行3–4分；或打车约10分钟。"},
+  {id:"d2", date:"1/21（四）", title:"Day 2 · 小樽 · 钱函 · 祝津 · 天狗山", theme:"全程最满的一天，留后手", items:[
+    {t:"8:45", x:"JR 札幌 → 銭函（坐普通/各停，约25分，快速不停）"},
+    {t:"9:10–10:00", x:"銭函海岸拍照（出站沿海走约10分，雪+海+红白贩卖机）"},
+    {t:"10:10", x:"銭函 → 小樽（约15分）"},
+    {t:"10:30–11:15", x:"三角市场 · 滝波食堂 海鲜丼午餐"},
+    {t:"11:15–13:45", x:"小樽运河 + 堺町（北一硝子、八音盒、LeTAO）"},
+    {t:"14:00–14:30", x:"小樽站3号乗り場巴士 → 祝津（おたる水族館下，¥240）"},
+    {t:"14:30–16:15", x:"祝津パノラマ展望台（步行急坡15–20分 + 观景）"},
+    {t:"16:15–16:50", x:"巴士回小樽站（末班约17:00）"},
+    {t:"17:00–17:20", x:"小樽站巴士 → 天狗山"},
+    {t:"17:30–18:30", x:"天狗山缆车看夜景（¥2,000，末班下山20:00）"},
+    {t:"18:30–19:00", x:"下山 + 巴士回小樽站"},
+    {t:"19:10–19:50", x:"JR 回札幌"},
+    {t:"20:00", x:"晚餐：牛肉烧肉（牛角，约 ¥3,000–4,000）"}
+  ], note:"⚠ 祝津冬天封路需步行爬坡 + 冰爪，末班巴士约17:00，天气差就砍；钱函只停普通车；天狗山末班下山20:00。"},
+  {id:"d3", date:"1/22（五）", title:"Day 3 · 美瑛 + 青い池亮灯", theme:"最累的一天 · 长线", items:[
+    {t:"全天", x:"建议跟「札幌出发一日游巴士」（含青池亮灯，约¥10,000+），提前预订"},
+    {t:"17:00–21:00", x:"青い池亮灯（免费，1月点灯17:00–21:00）"},
+    {t:"备选", x:"自助：JR札幌→旭川→美瑛 + 预约出租车摄影团"},
+    {t:"摄影点", x:"青い池、圣诞树、七星之木、拼布之路"}
+  ], note:"⚠ 冬季青池水面结冰积雪，看不到蓝色湖水，看的是「雪原+枯木」灯光秀；自助回札幌约22:30–23:00。"},
+  {id:"d4", date:"1/23（六）", title:"Day 4 · 札幌市内", theme:"稍满但可行", items:[
+    {t:"9:30–11:00", x:"北海道大学（雪中校园 / 白杨道）"},
+    {t:"11:30–13:00", x:"北海道神宫（地铁东西线「円山公园」站）"},
+    {t:"13:00–14:30", x:"午餐"},
+    {t:"14:30–19:00", x:"白色恋人公园：工厂见学（受理到16:30，¥1,200）+ 中庭亮灯（16:00–19:00，免费）"},
+    {t:"19:45后", x:"一兰拉面 すすきの店（开到凌晨4点，约¥1,000）"}
+  ], note:"⚠ 周六白色恋人人多，14:30前到先把见学看了；太赶可砍大学或神宫其一。"},
+  {id:"d5", date:"1/24（日）", title:"Day 5 · 返程", theme:"上午出发去机场", items:[
+    {t:"8:15–8:30", x:"札幌站出发 → 新千岁（JR约40分）"},
+    {t:"10:00前", x:"到机场（国际线提前2小时）"},
+    {t:"12:00", x:"起飞回国"}
+  ], note:"1月降雪 JR 可能晚点，务必留足缓冲。"}
+];
+
+const CHECKLISTS = [
+  {g:"装备清单", items:[
+    "保暖内衣","抓绒 / 毛衣","羽绒服","帽子 + 围巾 + 手套","防滑冬靴",
+    "冰爪（防滑套，祝津/钱函/街头必用）","充电宝（低温掉电快）",
+    "日元现金 + 零钱包","eSIM / 流量卡","转换插头（如需）"
+  ]},
+  {g:"出发前确认", items:[
+    "白色恋人公园营业 / 亮灯时间","青い池亮灯是否每日 + 天气取消",
+    "天狗山缆车是否因强风停运","美瑛一日游巴士 / 出租车预约",
+    "祝津路况 + 末班巴士时刻","钱函站哪些列车停靠",
+    "北海道大学白杨道冬季开放","一兰 / 汤咖喱 / 烧肉店营业时间","最新汇率"
+  ]},
+  {g:"第一次去日本 · 注意事项（阅读）", read:[
+    "签证提前办；Visit Japan Web 提前填好生成 QR 码",
+    "北海道很多场景只收现金（海鲜市场/公交/小摊）",
+    "左侧通行；电车内安静、不打电话",
+    "街上几乎没有垃圾桶，垃圾自己带走",
+    "日本不给小费",
+    "温泉礼仪：先进淋浴洗净 → 毛巾不入池 → 不拍照",
+    "多数餐厅吃完到门口结账；便利店是深夜救星",
+    "室内外温差大，进店脱外套",
+    "报警 110；急救/火警 119；领保热线 +86-10-12308"
+  ]}
+];
+
+const OVERVIEW = `
+<div class="card"><h3>行程速览</h3><table>
+<tr><th>日期</th><th>主题</th><th>吃 / 泡</th></tr>
+<tr><td class="num">1/20（三）</td><td>札幌轻逛</td><td>电视塔下午茶 → 汤咖喱 → 桑園温泉</td></tr>
+<tr><td class="num">1/21（四）</td><td>小樽 · 钱函 · 天狗山</td><td>海鲜丼 → 牛肉烧肉</td></tr>
+<tr><td class="num">1/22（五）</td><td>美瑛 + 青い池亮灯</td><td>路上简餐</td></tr>
+<tr><td class="num">1/23（六）</td><td>札幌市内</td><td>白色恋人亮灯 → 深夜一兰</td></tr>
+<tr><td class="num">1/24（日）</td><td>返程</td><td>机场</td></tr>
+</table></div>
+
+<div class="card"><h3>美食清单（¥日元 / 约人民币）</h3><table>
+<tr><th>美食</th><th>在哪吃</th><th>日元</th><th>≈人民币</th></tr>
+<tr><td>汤咖喱</td><td>GARAKU / 奥芝商店</td><td class="num">¥1,500</td><td class="num">75 元</td></tr>
+<tr><td>海鲜丼</td><td>三角市场·滝波食堂</td><td class="num">¥1,500–3,000</td><td class="num">75–150 元</td></tr>
+<tr><td>牛肉烧肉</td><td>牛角 等</td><td class="num">¥3,000–4,000</td><td class="num">150–200 元</td></tr>
+<tr><td>电视塔甜品</td><td>THE GARDEN 电视塔3F</td><td class="num">芭菲 ¥750</td><td class="num">38 元</td></tr>
+<tr><td>一兰拉面</td><td>一蘭 すすきの店</td><td class="num">¥1,000</td><td class="num">50 元</td></tr>
+</table></div>
+
+<div class="card"><h3>交通与门票（约人民币）</h3><table>
+<tr><th>项目</th><th>日元</th><th>≈人民币</th></tr>
+<tr><td>机场 JR 快速</td><td class="num">¥1,150</td><td class="num">58 元</td></tr>
+<tr><td>小樽 JR 往返</td><td class="num">¥1,500</td><td class="num">76 元</td></tr>
+<tr><td>天狗山缆车</td><td class="num">¥2,000</td><td class="num">100 元</td></tr>
+<tr><td>白色恋人付费区</td><td class="num">¥1,200</td><td class="num">60 元</td></tr>
+<tr><td>桑園温泉</td><td class="num">¥550</td><td class="num">28 元</td></tr>
+<tr><td>美瑛一日游巴士</td><td class="num">¥10,000+</td><td class="num">500 元+</td></tr>
+</table></div>
+
+<div class="card"><h3>花费参考（不含机票 / 住宿）</h3>
+<div class="muted">交通 + 门票 + 吃喝，5 天人均约 <b style="color:var(--accent)">1,600–1,800 元</b>（不含购物、伴手礼）。</div>
+</div>
+`;
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem('hk_trip_2027') || '{}'); } catch(e){ state = {}; }
+function save(){ try { localStorage.setItem('hk_trip_2027', JSON.stringify(state)); } catch(e){} }
+
+const tabs = [
+  {key:"overview", label:"总览"},
+  ...DAYS.map(d => ({key:d.id, label:d.date})),
+  {key:"check", label:"清单"}
+];
+
+const nav = document.getElementById('tabs');
+tabs.forEach((t,i) => {
+  const b = document.createElement('button');
+  b.textContent = t.label;
+  b.onclick = () => select(i);
+  nav.appendChild(b);
+});
+
+function select(i){
+  [...nav.children].forEach((c,j)=>c.classList.toggle('on', j===i));
+  const t = tabs[i];
+  const c = document.getElementById('content');
+  if(t.key === 'overview') c.innerHTML = OVERVIEW;
+  else if(t.key === 'check') c.innerHTML = renderCheck();
+  else c.innerHTML = renderDay(DAYS.find(d=>d.id===t.key));
+  bindBoxes();
+}
+
+function renderDay(d){
+  const total = d.items.length;
+  let done = 0;
+  d.items.forEach((_,k)=>{ if(state[d.id+'_'+k]) done++; });
+  const pct = total ? Math.round(done/total*100) : 0;
+  const rows = d.items.map((it,k)=>{
+    const key = d.id+'_'+k;
+    const on = !!state[key];
+    return `<label class="item${on?' done':''}"><input type="checkbox" data-key="${key}" ${on?'checked':''}><span class="t">${it.t}</span><span class="x">${it.x}</span></label>`;
+  }).join('');
+  return `<h2 class="daytitle">${d.title}</h2><div class="daytheme">${d.theme}</div>
+  <div class="prog"><div class="bar"><div class="fill" style="width:${pct}%"></div></div><span class="num">${done}/${total}</span></div>
+  ${d.note ? `<div class="note">${d.note}</div>`:''}
+  <div class="card">${rows}</div>`;
+}
+
+function renderCheck(){
+  let html = '';
+  CHECKLISTS.forEach(g=>{
+    if(g.read){
+      html += `<div class="grp">${g.g}</div><div class="card">` + g.read.map(x=>`<div class="item plain"><span class="x">· ${x}</span></div>`).join('') + `</div>`;
+    } else {
+      html += `<div class="grp">${g.g}</div><div class="card">` + g.items.map((x,k)=>{
+        const key = 'chk_'+g.g+'_'+k;
+        const on = !!state[key];
+        return `<label class="item plain${on?' done':''}"><input type="checkbox" data-key="${key}" ${on?'checked':''}><span class="x">${x}</span></label>`;
+      }).join('') + `</div>`;
+    }
+  });
+  return `<h2 class="daytitle">清单</h2><button class="reset" onclick="resetAll()">全部清除</button>` + html;
+}
+
+function bindBoxes(){
+  document.querySelectorAll('input[type="checkbox"]').forEach(b=>{
+    b.onchange = () => {
+      state[b.dataset.key] = b.checked;
+      save();
+      const label = b.closest('label');
+      if(label) label.classList.toggle('done', b.checked);
+      updateProg();
+    };
+  });
+  updateProg();
+}
+
+function updateProg(){
+  // refresh current day progress if a day panel is open
+}
+
+function resetAll(){
+  state = {}; save();
+  const active = [...nav.children].findIndex(c=>c.classList.contains('on'));
+  select(active);
+}
+
+select(0);
+</script>
+</body>
+</html>
