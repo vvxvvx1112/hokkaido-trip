@@ -40,13 +40,10 @@
     padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;
   }
   nav button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
-  .panel{display:none;animation:fade .18s ease}
-  .panel.on{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .panel{display:none}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
   .card h3{margin:0 0 8px;font-size:15px}
   .note{background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0}
-  .note b{color:var(--warn)}
   .muted{color:var(--muted);font-size:12.5px}
   .prog{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
   .prog .bar{flex:1;height:7px;background:var(--line);border-radius:99px;overflow:hidden}
@@ -60,7 +57,7 @@
   label.item.done .x{text-decoration:line-through;color:var(--muted)}
   .item.plain{padding:8px 2px}
   .item.plain .x{font-size:13.5px}
-  .grp{margin:16px 0 4px;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.5px}
+  .grp{margin:18px 0 2px;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.5px}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
   th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
   th{background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -74,8 +71,8 @@
   .steps li{margin:6px 0;font-size:13.5px}
   .steps li b{color:var(--accent)}
   .maplink{display:inline-block;margin:8px 8px 0 0;font-size:12.5px;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:3px 10px;text-decoration:none}
-  .tagx{display:inline-block;font-size:11.5px;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;margin-right:6px}
   .warnp{color:var(--warn);font-weight:600}
+  .shoptag{display:inline-block;font-size:11.5px;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;margin:0 4px 4px 0}
 </style>
 </head>
 <body>
@@ -96,6 +93,25 @@
 </div>
 
 <script>
+/* ---------- 地图链接工具 ---------- */
+function gm(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
+function gdir(o,d){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode=transit';}
+function gwalk(o,d){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode=walking';}
+
+const HOME = '札幌市中央区南1条西5丁目';
+
+/* ---------- 通用：坐车不难 ---------- */
+const BASICS = `<div class="card"><h3>坐车不难：先说清 6 条</h3>
+<ol class="steps">
+  <li>札幌地铁<b>只有 3 条线</b>：南北线（绿·N）、东西线（橙·T）、东丰线（蓝·H）。比东京简单太多。</li>
+  <li><b>大通站</b>是三条线交汇点，站内换乘<b>不用出闸</b>；只有札幌站的南北线↔东丰线要出闸再进（30 分钟内）。</li>
+  <li>买一张 <b>IC 卡</b>（Kitaca / Suica / ICOCA），进站「哔」、出站「哔」，自动扣费，<b>不用看票价表</b>。</li>
+  <li>认方向只看<b>终点站名</b>：南北线「麻生↔真驹内」、东西线「宫之沢↔新札幌」、东丰线「荣町↔福住」。</li>
+  <li>JR 同一月台有「普通 / 快速 / 特别快速 / 特急」。<b>特急</b>（去旭川、函馆）要<b>另买特急券</b>，别直接刷 IC。</li>
+  <li>全程开着 <b>Google Maps 的「公交」模式</b>，月台、时刻、坐几站都会写。</li>
+</ol></div>`;
+
+/* ---------- 每天数据 ---------- */
 const DAYS = [
   {id:"d1", date:"1/20（三）", title:"Day 1 · 札幌轻逛", theme:"落地日，安排轻松", items:[
     {t:"10:00–12:00", x:"落地新千岁 → JR快速エアポート → 札幌站（¥1,230）→ 狸小路民宿放行李"},
@@ -105,7 +121,34 @@ const DAYS = [
     {t:"18:30–19:30", x:"晚餐：汤咖喱（GARAKU / 奥芝商店，约 ¥1,500）"},
     {t:"21:00–22:30", x:"北のたまゆら 桑園 泡天然温泉（¥550，开到凌晨1点）"},
     {t:"23:00", x:"回民宿睡觉"}
-  ], note:"去桑園：狸小路 → JR札幌站 → 坐JR一站到「桑園」→ 步行3–4分；或打车约10分钟。"},
+  ], note:"去桑園：狸小路 → JR札幌站 → 坐JR一站到「桑園」→ 步行3–4分；或打车约10分钟。",
+  ride:[
+    {t:"① 机场 → 民宿", steps:[
+      "下飞机取完行李，跟着「<b>JR</b>」指示牌下到 <b>B1F</b>，就是新千岁机场站。",
+      "坐 <b>JR 快速エアポート</b> → 札幌站，<b>37 分钟，¥1,230（≈62 元）</b>。快速 / 特别快速<b>哪班先来上哪班</b>，都到札幌。",
+      "札幌站 → 地铁 <b>南北线</b>（往真驹内方向）→ <b>大通站</b>，1 站 2 分钟（¥210）。",
+      "大通站出站 → 步行 <b>8–10 分钟</b> 到民宿。"
+    ], note:"嫌麻烦：札幌站直接打车到民宿约 ¥1,000 / 10 分钟，带行李更省事。",
+     links:[["🗺 机场→民宿",gdir('新千歳空港駅',HOME)]]},
+    {t:"② 民宿 → 电视塔 / 大通公园", steps:[
+      "<b>全程步行，不用坐车</b>：往北 8–10 分钟到大通公园，电视塔在大通公园东头。"
+    ], links:[["🗺 步行路线",gwalk(HOME,'さっぽろテレビ塔')],["📍 电视塔",gm('さっぽろテレビ塔')]]},
+    {t:"③ 民宿 → 桑園温泉（夜里）", steps:[
+      "<b>最省事：打车</b>，约 10 分钟 / ¥1,000 上下（泡完很晚，建议直接打车回）。",
+      "省钱 A：步行到札幌站（15 分）→ <b>JR 函馆本线 1 站</b>到「桑園」（3–4 分，¥210）→ 步行 3–4 分钟。",
+      "省钱 B：大通站 → 地铁<b>东西线</b> →「西11丁目」（3 分）→ 步行约 12 分钟。"
+    ], note:"地址：中央区北11条西16丁目1-34 ｜ 7:00–翌1:00 ｜ ¥550（≈28 元）",
+     links:[["🗺 路线",gdir(HOME,'天然温泉やすらぎの湯 北のたまゆら 桑園')],["📍 定位",gm('北のたまゆら 桑園')]]}
+  ],
+  shop:{title:"狸小路（就在民宿旁，步行 2 分钟）", html:`
+    <div style="font-size:13.5px;line-height:1.9">
+    <b>1–3 丁目 = 药妆</b>：MEGA 唐吉诃德狸小路本店（南3条西4-12-1，<b>24 小时</b>，B1/B2 零食土产）｜松本清 3 丁目｜サツドラ 5 丁目（3 层最大）｜大国药妆 5 丁目（最便宜）<br>
+    <b>4–5 丁目 = 伴手礼</b>：狸屋 TANUKIYA 百年土产店（白色恋人/六花亭/Royce 小包装）<br>
+    <b>6–7 丁目 = 宵夜</b>，逛完正好吃<br>
+    <span class="muted">有顶棚，下雪也能逛；<b>带护照</b>，未税满 ¥5,000 退 10%</span></div>`,
+    links:[["📍 狸小路",gm('狸小路商店街')],["📍 大通地下街",gm('大通 オーロラタウン')]]}
+  },
+
   {id:"d2", date:"1/21（四）", title:"Day 2 · 小樽 · 钱函 · 祝津 · 天狗山", theme:"全程最满的一天，留后手", items:[
     {t:"8:45", x:"JR 札幌 → 銭函（坐普通/各停，约25分，快速不停）"},
     {t:"9:10–10:00", x:"銭函海岸拍照（出站沿海走约10分，雪+海+红白贩卖机）"},
@@ -120,32 +163,111 @@ const DAYS = [
     {t:"18:30–19:00", x:"下山 + 巴士回小樽站"},
     {t:"19:10–19:50", x:"JR 回札幌"},
     {t:"20:00", x:"晚餐：牛肉烧肉（牛角，约 ¥3,000–4,000）"}
-  ], note:"⚠ 祝津冬天封路需步行爬坡 + 冰爪，末班巴士约17:00，天气差就砍；钱函只停普通车；天狗山末班下山20:00。"},
+  ], note:"⚠ 祝津冬天封路需步行爬坡 + 冰爪，末班巴士约17:00，天气差就砍；钱函只停普通车；天狗山末班下山20:00。",
+  ride:[
+    {t:"① 民宿 → 銭函 → 小樽", steps:[
+      "步行/地铁 1 站到 <b>札幌站</b>，坐 <b>JR 函馆本线（往小樽方向）</b>。",
+      "<span class='warnp'>关键</span>：要坐 <b>「普通 / 各停」</b>才停 <b>銭函</b>，「快速」会直接跳过。看车头显示屏，或让 Google Maps 搜「札幌 → 銭函」。",
+      "札幌 → 銭函 约 <b>25 分钟</b>；銭函 → 小樽 约 <b>12–15 分钟</b>（¥240 上下）。",
+      "出銭函站沿右手海岸走约 10 分钟到海边（红白贩卖机是标志机位）。"
+    ], links:[["🗺 札幌→銭函",gdir('札幌駅','銭函駅')],["🗺 銭函→小樽",gdir('銭函駅','小樽駅')]]},
+    {t:"② 小樽站 → 市场 / 运河", steps:[
+      "<b>三角市场（滝波食堂）</b>：出站步行 <b>1–2 分钟</b>，就在站旁。",
+      "<b>运河 / 堺町</b>：步行 10–15 分钟，或坐市内巴士 3–5 分钟。"
+    ], links:[["📍 三角市场",gm('小樽 三角市場')],["📍 小樽运河",gm('小樽運河')]]},
+    {t:"③ 小樽站 → 祝津 → 天狗山", steps:[
+      "站前巴士总站 <b>3 号站台</b> → <b>祝津线（往おたる水族館）</b>，20–30 分，¥240；下车走「展望台坂」上坡 15–20 分。",
+      "回程同站台坐 <b>天狗山ロープウェイ线</b>，约 17–20 分；缆车往返 ¥2,000。",
+      "小樽 → 札幌：JR 快速 <b>约 40 分钟</b>（¥750 上下）。"
+    ], note:"⚠ 祝津末班巴士约 17:00，别错过；天狗山缆车末班下山 20:00。",
+     links:[["📍 巴士总站",gm('小樽駅前バスターミナル')],["📍 祝津展望台",gm('祝津パノラマ展望台')],["📍 天狗山",gm('小樽天狗山ロープウェイ')]]}
+  ],
+  shop:{title:"小樽 · 堺町通（一条街全搞定，步行即可）", html:`
+    <div style="font-size:13.5px;line-height:1.9">
+    <b>北一硝子</b>（玻璃制品）｜<b>小樽オルゴール堂</b>（音乐盒，门口蒸汽钟）｜<b>LeTAO 本店</b>（芝士蛋糕，现买最新鲜）｜<b>六花亭小樽店</b>｜<b>北菓楼小樽店</b><br>
+    <span class="muted">买完直接带回札幌，不用拎一整天——除 LeTAO 需冷藏，建议临走前买</span></div>`,
+    links:[["📍 堺町通",gm('小樽 堺町通り')],["📍 LeTAO 本店",gm('ルタオ 小樽本店')]]}
+  },
+
   {id:"d3", date:"1/22（五）", title:"Day 3 · 美瑛 + 青い池亮灯", theme:"最累的一天 · 长线", items:[
     {t:"全天", x:"建议跟「札幌出发一日游巴士」（含青池亮灯，约¥10,000+），提前预订"},
     {t:"17:00–21:00", x:"青い池亮灯（免费，1月点灯17:00–21:00）"},
     {t:"备选", x:"自助：JR札幌→旭川→美瑛 + 预约出租车摄影团"},
     {t:"摄影点", x:"青い池、圣诞树、七星之木、拼布之路"}
-  ], note:"⚠ 冬季青池水面结冰积雪，看不到蓝色湖水，看的是「雪原+枯木」灯光秀；自助回札幌约22:30–23:00。"},
+  ], note:"⚠ 冬季青池水面结冰积雪，看不到蓝色湖水，看的是「雪原+枯木」灯光秀；自助回札幌约22:30–23:00。",
+  ride:[
+    {t:"① 跟团（推荐）", steps:[
+      "<b>一日报团</b>：集合点一般在札幌站或大通附近，<b>走过去就行，不用自己查车次</b>。",
+      "回程约 21 点发车，到札幌后步行或打车回民宿。"
+    ]},
+    {t:"② 自助（备选）", steps:[
+      "札幌站 → <b>JR 特急（往旭川）</b> → 旭川，约 1 小时 25 分，¥4,000 上下。",
+      "旭川 → <b>富良野线</b> → 美瑛，约 35–40 分钟。",
+      "到美瑛后<b>务必提前预约出租车观光 / 摄影团</b>，景点之间没有公交。"
+    ], note:"⚠ 特急要另买特急券；自助回程最晚约 22:30–23:00 到札幌。",
+     links:[["🗺 札幌→美瑛",gdir('札幌駅','美瑛駅')]]}
+  ]},
+
   {id:"d4", date:"1/23（六）", title:"Day 4 · 札幌市内", theme:"稍满但可行", items:[
     {t:"9:30–11:00", x:"北海道大学（雪中校园 / 白杨道）"},
     {t:"11:30–13:00", x:"北海道神宫（地铁东西线「円山公园」站）"},
     {t:"13:00–14:30", x:"午餐"},
     {t:"14:30–19:00", x:"白色恋人公园：工厂见学（受理到16:30，¥1,200）+ 中庭亮灯（16:00–19:00，免费）"},
     {t:"19:45后", x:"一兰拉面 すすきの店（开到凌晨4点，约¥1,000）"}
-  ], note:"⚠ 周六白色恋人人多，14:30前到先把见学看了；太赶可砍大学或神宫其一。"},
+  ], note:"⚠ 周六白色恋人人多，14:30前到先把见学看了；太赶可砍大学或神宫其一。",
+  ride:[
+    {t:"① 民宿 → 北海道大学", steps:[
+      "大通站 → 南北线（往麻生）→「<b>北12条</b>」站，约 5 分，步行 5 分进校园；或从札幌站西口步行 10 分。"
+    ], links:[["🗺 大通→北大",gdir('大通駅','北海道大学')]]},
+    {t:"② 民宿 → 北海道神宫", steps:[
+      "大通站 → 东西线（往宫之沢）→「<b>円山公園</b>」站，3 站约 5 分（¥210），出站步行 5–7 分。"
+    ], links:[["🗺 大通→神宫",gdir('大通駅','北海道神宮')]]},
+    {t:"③ 民宿 → 白色恋人公园", steps:[
+      "大通站 → 东西线（往宫之沢，<b>坐到底站</b>）→「<b>宮の沢</b>」站，约 13 分（¥290 上下），出站步行 7 分。"
+    ], links:[["🗺 大通→白色恋人",gdir('大通駅','白い恋人パーク')]]},
+    {t:"④ 票券小抄", steps:[
+      "<b>IC 卡</b>：地铁 / JR / 巴士全通用，首选。",
+      "<b>地铁 1 日券 ¥830</b>（≈42 元）：平日坐 3 趟以上划算。",
+      "<b>ドニチカキップ ¥520</b>（≈26 元）：<b>周六日专用</b>，今天（1/23 六）正好买。",
+      "JR 北海道周游券<b>不划算</b>：这趟只有美瑛一次长线，单买更省。"
+    ]}
+  ],
+  shop:{title:"札幌站商圈 + 大通地下街（今天收货）", html:`
+    <div style="font-size:13.5px;line-height:1.9">
+    <b>札幌站</b>：ステラプレイス + 大丸札幌 + ESTA（内含 Bic Camera）——<b>伴手礼最全</b>，地铁 1 站或步行 15 分<br>
+    <b>大通地下街</b>：オーロラタウン / ポールタウン，大通站直连一路通到薄野，<b>全程不淋雪</b><br>
+    <b>必买</b>：白色恋人 ｜ 六花亭 マルセイバターサンド ｜ 北菓楼 開拓おかき ｜ 薯条三兄弟（常断货，看到就买）｜ YOSHIMI 咖喱仙贝<br>
+    <b>药妆补货</b>：狸小路 1–3 丁目就在民宿旁，晚上回来顺手买<br>
+    <span class="muted">免税带护照；免税消耗品会封袋，<b>离境前别拆</b>；药妆店 22:00 后贴黄标折扣、食品 18:00 后半价</span></div>`,
+    links:[["📍 札幌站商圈",gm('札幌ステラプレイス')],["📍 大通地下街",gm('大通 オーロラタウン')],["📍 唐吉诃德狸小路",gm('MEGAドン・キホーテ 札幌狸小路本店')]]}
+  },
+
   {id:"d5", date:"1/24（日）", title:"Day 5 · 返程", theme:"上午出发去机场", items:[
     {t:"8:15–8:30", x:"札幌站出发 → 新千岁（JR约40分）"},
     {t:"10:00前", x:"到机场（国际线提前2小时）"},
     {t:"12:00", x:"起飞回国"}
-  ], note:"1月降雪 JR 可能晚点，务必留足缓冲。"}
+  ], note:"1月降雪 JR 可能晚点，务必留足缓冲。",
+  ride:[
+    {t:"① 民宿 → 新千岁机场", steps:[
+      "步行 15 分或地铁 1 站到 <b>札幌站</b>，赶 <b>8:15–8:30</b> 的 JR 快速エアポート。",
+      "车程 <b>37 分钟</b>，<b>9:15 前后</b>到机场，留 2 小时办登机。",
+      "下雪天 JR 可能晚点，<b>宁可早一班</b>。"
+    ], links:[["🗺 民宿→机场",gdir(HOME,'新千歳空港駅')]]}
+  ],
+  shop:{title:"机场收尾（冷藏品最后买）", html:`
+    <div style="font-size:13.5px;line-height:1.9">
+    新千岁机场国内线航站楼 <b>2–3F</b> 是伴手礼大本营：<b>Royce 生巧克力</b>、<b>LeTAO 芝士蛋糕</b>、白色恋人、六花亭都在，<b>冷藏品在这里买最稳</b>。<br>
+    <span class="muted">液体、喷雾（防晒/发胶）<b>只能托运</b>；药妆多了先称行李重量</span></div>`,
+    links:[["📍 新千岁机场",gm('新千歳空港')]]}
+  }
 ];
 
+/* ---------- 清单 ---------- */
 const CHECKLISTS = [
   {g:"装备清单", items:[
     "保暖内衣","抓绒 / 毛衣","羽绒服","帽子 + 围巾 + 手套","防滑冬靴",
     "冰爪（防滑套，祝津/钱函/街头必用）","充电宝（低温掉电快）",
-    "日元现金 + 零钱包","eSIM / 流量卡","转换插头（如需）"
+    "日元现金 + 零钱包","eSIM / 流量卡","转换插头（如需）","护照（免税要用）"
   ]},
   {g:"出发前确认", items:[
     "白色恋人公园营业 / 亮灯时间","青い池亮灯是否每日 + 天气取消",
@@ -166,20 +288,22 @@ const CHECKLISTS = [
   ]}
 ];
 
+/* ---------- 总览 ---------- */
 const OVERVIEW = `
 <div class="card"><h3>民宿位置（地图图钉）</h3>
   <div style="font-size:14px;margin-bottom:6px">札幌市中央区 <b>南1条西5丁目</b> 一带 · 狸小路西端、西8丁目站旁</div>
   <div class="muted">步行参考：狸小路 2–3 分钟 ｜ 西8丁目站（东西线）2–3 分钟 ｜ 大通站 / 电视塔 8–10 分钟 ｜ 薄野站 12–15 分钟</div>
   <div class="muted" style="margin-top:6px">→ 位于大通公园以南、狸小路商街西头，Day 1 步行就能到电视塔与大通；去小樽、美瑛都从札幌站出发。</div>
+  <a class="maplink" href="${gm(HOME)}" target="_blank" rel="noopener">📍 地图定位</a>
 </div>
 
 <div class="card"><h3>行程速览</h3><table>
-<tr><th>日期</th><th>主题</th><th>吃 / 泡</th></tr>
-<tr><td class="num">1/20（三）</td><td>札幌轻逛</td><td>电视塔下午茶 → 汤咖喱 → 桑園温泉</td></tr>
-<tr><td class="num">1/21（四）</td><td>小樽 · 钱函 · 天狗山</td><td>海鲜丼 → 牛肉烧肉</td></tr>
+<tr><th>日期</th><th>主题</th><th>吃 / 泡 / 买</th></tr>
+<tr><td class="num">1/20（三）</td><td>札幌轻逛</td><td>电视塔下午茶 → 汤咖喱 → 桑園温泉 ｜ 狸小路药妆</td></tr>
+<tr><td class="num">1/21（四）</td><td>小樽 · 钱函 · 天狗山</td><td>海鲜丼 → 牛肉烧肉 ｜ 堺町通伴手礼</td></tr>
 <tr><td class="num">1/22（五）</td><td>美瑛 + 青い池亮灯</td><td>路上简餐</td></tr>
-<tr><td class="num">1/23（六）</td><td>札幌市内</td><td>白色恋人亮灯 → 深夜一兰</td></tr>
-<tr><td class="num">1/24（日）</td><td>返程</td><td>机场</td></tr>
+<tr><td class="num">1/23（六）</td><td>札幌市内</td><td>白色恋人亮灯 → 深夜一兰 ｜ 札幌站商圈大采购</td></tr>
+<tr><td class="num">1/24（日）</td><td>返程</td><td>机场买冷藏伴手礼</td></tr>
 </table></div>
 
 <div class="card"><h3>美食清单（¥日元 / 约人民币）</h3><table>
@@ -206,185 +330,13 @@ const OVERVIEW = `
 </div>
 `;
 
+/* ---------- 状态 ---------- */
 let state = {};
 try { state = JSON.parse(localStorage.getItem('hk_trip_2027') || '{}'); } catch(e){ state = {}; }
 function save(){ try { localStorage.setItem('hk_trip_2027', JSON.stringify(state)); } catch(e){} }
 
-function gm(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
-function gdir(o,d){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode=transit';}
-function gwalk(o,d){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode=walking';}
-
-const TRANSIT = `
-<div class="card"><h3>先别慌：札幌真的不难坐</h3>
-<ol class="steps">
-  <li>札幌地铁<b>只有 3 条线</b>：南北线（绿·N）、东西线（橙·T）、东丰线（蓝·H）。比东京简单太多。</li>
-  <li><b>大通站</b>是三条线交汇点，站内换乘<b>不用出闸</b>；只有札幌站的南北线↔东丰线需要出闸再进（30 分钟内）。</li>
-  <li>买一张 <b>IC 卡</b>（Kitaca / Suica / ICOCA 都行），进站「哔」一下、出站「哔」一下，自动扣钱，<b>不用看票价表</b>。</li>
-  <li>认方向只看<b>终点站名</b>：南北线「麻生 ↔ 真驹内」、东西线「宫之沢 ↔ 新札幌」、东丰线「荣町 ↔ 福住」。站台标的就是终点站。</li>
-  <li>JR 注意：同一个站台会有「普通 / 快速 / 特别快速 / 特急」。<b>特急</b>（去旭川、函馆那些）要<b>另买特急券</b>，别直接刷 IC 上车。</li>
-  <li>全程开着 <b>Google Maps 的「公交」模式</b>，它会告诉你第几月台、几点发车、坐几站，跟着走就行。</li>
-</ol></div>
-
-<div class="card"><h3><span class="tagx">D1</span>新千岁机场 → 民宿</h3>
-<ol class="steps">
-  <li>下飞机取完行李，跟着「<b>JR</b>」指示牌下到 <b>B1F</b>，就是新千岁机场站。</li>
-  <li>坐 <b>JR 快速エアポート</b> → 札幌站，<b>约 37 分钟，¥1,230（≈62 元）</b>。车种有快速/特别快速，<b>哪班先来上哪班</b>，都到札幌。</li>
-  <li>札幌站 → 地铁 <b>南北线</b>（往真驹内方向）→ <b>大通站</b>，1 站 2 分钟（¥210）。</li>
-  <li>大通站出站 → 步行 <b>8–10 分钟</b> 到南1条西5丁目民宿。</li>
-</ol>
-<div class="muted" style="margin-top:6px">嫌麻烦？札幌站直接打车到民宿约 <b>¥1,000 / 10 分钟</b>，带行李更省事。</div>
-<a class="maplink" href="${gdir('新千歳空港駅','札幌市中央区南1条西5丁目')}" target="_blank" rel="noopener">🗺 机场→民宿 路线</a>
-</div>
-
-<div class="card"><h3><span class="tagx">D1</span>民宿 → 电视塔 / 大通公园</h3>
-<ol class="steps">
-  <li><b>全程步行，不用坐车</b>：往北走 8–10 分钟即到大通公园，电视塔就在大通公园东头。</li>
-</ol>
-<a class="maplink" href="${gwalk('札幌市中央区南1条西5丁目','さっぽろテレビ塔')}" target="_blank" rel="noopener">🗺 步行路线</a>
-<a class="maplink" href="${gm('さっぽろテレビ塔')}" target="_blank" rel="noopener">📍 电视塔</a>
-</div>
-
-<div class="card"><h3><span class="tagx">D1 夜</span>民宿 → 北のたまゆら 桑園（温泉）</h3>
-<ol class="steps">
-  <li><b>最省事：打车</b>，约 <b>10 分钟 / ¥1,000 上下</b>（泡完很晚，建议直接打车回）。</li>
-  <li>省钱版 A：步行到札幌站（15 分）→ <b>JR 函馆本线 1 站</b>到「桑園」（3–4 分，¥210）→ 步行 3–4 分钟。</li>
-  <li>省钱版 B：大通站 → 地铁<b>东西线</b> → 「西11丁目」（3 分）→ 步行约 12 分钟。</li>
-</ol>
-<div class="muted" style="margin-top:6px">地址：中央区北11条西16丁目1-34 ｜ 7:00–翌 1:00 ｜ ¥550（≈28 元）</div>
-<a class="maplink" href="${gdir('札幌市中央区南1条西5丁目','天然温泉やすらぎの湯 北のたまゆら 桑園')}" target="_blank" rel="noopener">🗺 路线</a>
-<a class="maplink" href="${gm('北のたまゆら 桑園')}" target="_blank" rel="noopener">📍 定位</a>
-</div>
-
-<div class="card"><h3><span class="tagx">D2</span>民宿 → 銭函 → 小樽</h3>
-<ol class="steps">
-  <li>步行/地铁 1 站到 <b>札幌站</b>，坐 <b>JR 函馆本线（往小樽方向）</b>。</li>
-  <li><span class="warnp">关键</span>：要坐 <b>「普通 / 各停」</b>车次才停 <b>銭函</b>；「快速」会直接跳过。<b>看车头显示屏</b>，或让 Google Maps 搜「札幌 → 銭函」。</li>
-  <li>札幌 → 銭函 约 <b>25 分钟</b>；銭函 → 小樽 约 <b>12–15 分钟</b>（¥240 上下）。</li>
-  <li>出銭函站沿右手海岸走约 10 分钟到海边（红白贩卖机是标志机位）。</li>
-</ol>
-<a class="maplink" href="${gdir('札幌駅','銭函駅')}" target="_blank" rel="noopener">🗺 札幌→銭函</a>
-<a class="maplink" href="${gdir('銭函駅','小樽駅')}" target="_blank" rel="noopener">🗺 銭函→小樽</a>
-</div>
-
-<div class="card"><h3><span class="tagx">D2</span>小樽市内：运河 / 祝津 / 天狗山</h3>
-<ol class="steps">
-  <li>小樽站 → <b>三角市场</b>（滝波食堂）：出站步行 <b>1–2 分钟</b>，就在站旁。</li>
-  <li>小樽站 → <b>运河 / 堺町</b>：步行 10–15 分钟，或坐市内巴士 3–5 分钟。</li>
-  <li>小樽站前巴士总站 <b>3 号站台</b> → <b>祝津线（往おたる水族館）</b>，约 20–30 分，¥240；下车走「展望台坂」上坡 15–20 分。</li>
-  <li>回程同站台坐 <b>天狗山ロープウェイ线</b>（往天狗山），约 17–20 分；缆车往返 ¥2,000。</li>
-  <li>小樽 → 札幌：JR 快速 <b>约 40 分钟</b>（¥750 上下）。</li>
-</ol>
-<div class="muted" style="margin-top:6px"><span class="warnp">⚠ 祝津末班巴士约 17:00，别错过；天狗山缆车末班下山 20:00。</span></div>
-<a class="maplink" href="${gm('小樽駅前バスターミナル')}" target="_blank" rel="noopener">📍 小樽站前巴士总站</a>
-<a class="maplink" href="${gm('祝津パノラマ展望台')}" target="_blank" rel="noopener">📍 祝津展望台</a>
-<a class="maplink" href="${gm('小樽天狗山ロープウェイ')}" target="_blank" rel="noopener">📍 天狗山缆车</a>
-</div>
-
-<div class="card"><h3><span class="tagx">D3</span>民宿 → 美瑛（建议跟团）</h3>
-<ol class="steps">
-  <li><b>跟一日游巴士</b>：集合点一般在札幌站或大通附近，走过去就行，<b>不用自己查车次</b>——这是最推荐的方式。</li>
-  <li>若自助：札幌站 → <b>JR 特急</b>（往旭川）→ 旭川（约 1 小时 25 分，¥4,000 上下）→ 转 <b>富良野线</b> → 美瑛（约 35–40 分）。</li>
-  <li>到美瑛后<b>务必提前预约出租车观光/摄影团</b>，景点之间没有公交可到。</li>
-</ol>
-<div class="muted" style="margin-top:6px"><span class="warnp">⚠ 特急要另买特急券；自援助回程最晚约 22:30–23:00 到札幌。</span></div>
-<a class="maplink" href="${gdir('札幌駅','美瑛駅')}" target="_blank" rel="noopener">🗺 札幌→美瑛 路线</a>
-</div>
-
-<div class="card"><h3><span class="tagx">D4</span>民宿 → 北大 / 神宫 / 白色恋人</h3>
-<ol class="steps">
-  <li><b>北海道大学</b>：大通站 → 南北线（往麻生）→ 「北12条」站，约 5 分，步行 5 分进校园；或从札幌站西口步行 10 分。</li>
-  <li><b>北海道神宫</b>：大通站 → 东西线（往宫之沢）→ 「円山公園」站，3 站约 5 分（¥210），出站步行 5–7 分。</li>
-  <li><b>白色恋人公园</b>：大通站 → 东西线（往宫之沢，<b>坐到底站</b>）→ 「宮の沢」站，约 13 分（¥290 上下），出站步行 7 分。</li>
-</ol>
-<a class="maplink" href="${gdir('大通駅','北海道大学')}" target="_blank" rel="noopener">🗺 大通→北大</a>
-<a class="maplink" href="${gdir('大通駅','北海道神宮')}" target="_blank" rel="noopener">🗺 大通→神宫</a>
-<a class="maplink" href="${gdir('大通駅','白い恋人パーク')}" target="_blank" rel="noopener">🗺 大通→白色恋人</a>
-</div>
-
-<div class="card"><h3><span class="tagx">D5</span>民宿 → 新千岁机场（返程）</h3>
-<ol class="steps">
-  <li>步行 15 分或地铁 1 站到 <b>札幌站</b>，赶 <b>8:15–8:30</b> 的 JR 快速エアポート。</li>
-  <li>车程 <b>37 分钟</b>，<b>9:15 前后</b>到新千岁机场，留出 2 小时办登机。</li>
-  <li>下雪天 JR 可能晚点，<b>宁可早一班</b>。</li>
-</ol>
-<a class="maplink" href="${gdir('札幌市中央区南1条西5丁目','新千歳空港駅')}" target="_blank" rel="noopener">🗺 民宿→机场 路线</a>
-</div>
-
-<div class="card"><h3>票券小抄</h3>
-<table>
-<tr><th>票券</th><th>价格</th><th>什么时候用</th></tr>
-<tr><td>IC 卡（Kitaca/Suica）</td><td>充值用</td><td>地铁 / JR / 巴士全通用，<b>首选</b></td></tr>
-<tr><td>地铁 1 日券</td><td class="num">¥830（≈42 元）</td><td>平日坐 3 趟以上</td></tr>
-<tr><td>ドニチカキップ</td><td class="num">¥520（≈26 元）</td><td><b>周六日专用</b>，1/23（六）当天买</td></tr>
-<tr><td>机场往返套票</td><td class="num">看现场</td><td>只在机场↔札幌往返时考虑</td></tr>
-</table>
-<div class="muted" style="margin-top:6px">JR 北海道周游券<b>不划算</b>：你这趟只有美瑛一次长线，单买更省。</div>
-</div>
-`;
-
-const SHOPPING = `
-<div class="card"><h3>在哪逛：三个圈，全在步行/一站地铁内</h3>
-<ol class="steps">
-  <li><b>狸小路商店街</b>（就在民宿旁，步行 2 分钟）：1–3 丁目是<b>药妆</b>，4–5 丁目是<b>吃喝 + 伴手礼</b>，6–7 丁目是<b>宵夜</b>。有顶棚，下雪也能逛。</li>
-  <li><b>大通地下街</b>（オーロラタウン / ポールタウン）：大通站直连、一路通到薄野，<b>全程不淋雪</b>，服饰、杂货、甜品都有。</li>
-  <li><b>札幌站商圈</b>：ステラプレイス + 大丸札幌 + ESTA（内含 Bic Camera），<b>伴手礼最全</b>，坐地铁 1 站或步行 15 分。</li>
-</ol>
-<a class="maplink" href="${gm('狸小路商店街')}" target="_blank" rel="noopener">📍 狸小路</a>
-<a class="maplink" href="${gm('大通 オーロラタウン')}" target="_blank" rel="noopener">📍 大通地下街</a>
-<a class="maplink" href="${gm('札幌ステラプレイス')}" target="_blank" rel="noopener">📍 札幌站商圈</a>
-</div>
-
-<div class="card"><h3>药妆 & 杂货（狸小路 1–3 丁目）</h3>
-<table>
-<tr><th>店</th><th>位置 / 特点</th></tr>
-<tr><td><b>MEGA 唐吉诃德 狸小路本店</b></td><td>南3条西4-12-1，<b>24 小时</b>，B1/B2 零食土产、1F/4F 药妆家电；免税柜台带护照，未税满 ¥5,000 退税</td></tr>
-<tr><td>松本清</td><td>3 丁目，药妆齐全、常有折扣贴</td></tr>
-<tr><td>サツドラ（札幌药妆）</td><td>5 丁目，<b>3 层楼最大分店</b>，北海道本地连锁</td></tr>
-<tr><td>大国药妆</td><td>5 丁目，价格常最低，适合比价</td></tr>
-<tr><td>狸屋 TANUKIYA</td><td>百年土产老店，白色恋人/六花亭/Royce 都有小包装</td></tr>
-</table>
-<div class="muted" style="margin-top:6px">省钱小技巧：药妆店 22:00 后贴黄标折扣；食品类 18:00 后半价；同款在唐吉诃德 / 松本清 / 大国之间<b>先比价</b>。</div>
-</div>
-
-<div class="card"><h3>北海道必买（伴手礼）</h3>
-<table>
-<tr><th>品项</th><th>说明</th></tr>
-<tr><td>白色恋人</td><td>北海道第一伴手礼，机场/狸小路/白色恋人园区都有</td></tr>
-<tr><td>Royce 生巧克力</td><td><b>要冷藏</b>，建议机场最后买，别放太久</td></tr>
-<tr><td>六花亭 マルセイバターサンド</td><td>葡萄干奶油夹心饼，北海道人心头好；另有「雪こんチーズ」</td></tr>
-<tr><td>北菓楼 開拓おかき</td><td>米果，超适合送人、体积小</td></tr>
-<tr><td>薯条三兄弟（じゃがポックル）</td><td>经典零食，机场常断货，看到就买</td></tr>
-<tr><td>LeTAO 芝士蛋糕</td><td>小樽本店现买最新鲜，机场也有</td></tr>
-<tr><td>YOSHIMI 咖喱仙贝 / 玉米茶</td><td>本地人才买的平价好物</td></tr>
-<tr><td>北海道牛奶 / 芝士 / 黄油</td><td>超市（COOP、Seicomart）买，酒店冰箱放</td></tr>
-</table>
-</div>
-
-<div class="card"><h3>药妆清单（照着买）</h3>
-<div class="muted" style="line-height:1.9">马油 ｜ LuLuLun 北海道限定面膜 ｜ 蒸汽眼罩 ｜ 休足时间（走多了贴腿）｜ 撒隆巴斯 ｜ 乐敦眼药水 ｜ 太田胃散 ｜ 合利他命 EX ｜ EVE 止痛药 ｜ CANMAKE / OPERA 唇膏 ｜ 北海道薰衣草护手霜</div>
-</div>
-
-<div class="card"><h3>小樽顺路逛（D2）</h3>
-<div class="muted" style="line-height:1.9">堺町通一条街全搞定：<b>北一硝子</b>（玻璃）｜<b>小樽オルゴール堂</b>（音乐盒，门口蒸汽钟）｜<b>LeTAO 本店</b>（芝士蛋糕）｜<b>六花亭小樽店</b>｜<b>北菓楼小樽店</b>。走路即可，不用坐车。</div>
-<a class="maplink" href="${gm('小樽 堺町通り')}" target="_blank" rel="noopener">📍 堺町通</a>
-</div>
-
-<div class="card"><h3>购物提醒（第一次去日本必看）</h3>
-<ol class="steps">
-  <li><b>带护照</b>：免税必须出示，未税满 ¥5,000 退 10%。</li>
-  <li><b>免税商品</b>（消耗品）会封袋，<b>离境前别拆</b>，理论上要带出境。</li>
-  <li>生巧、芝士蛋糕是<b>冷藏品</b>，最后一天在机场买最稳。</li>
-  <li>液体、喷雾（防晒/发胶）<b>只能托运</b>，别放随身。</li>
-  <li>药妆买多了注意<b>行李重量</b>，回程前称一下。</li>
-  <li>多数店支持信用卡；小摊和部分老店<b>只收现金</b>。</li>
-</ol>
-</div>
-`;
-
 const tabs = [
   {key:"overview", label:"总览"},
-  {key:"transit", label:"交通"},
-  {key:"shop", label:"购物"},
   ...DAYS.map(d => ({key:d.id, label:d.date})),
   {key:"check", label:"清单"}
 ];
@@ -402,11 +354,28 @@ function select(i){
   const t = tabs[i];
   const c = document.getElementById('content');
   if(t.key === 'overview') c.innerHTML = OVERVIEW;
-  else if(t.key === 'transit') c.innerHTML = TRANSIT;
-  else if(t.key === 'shop') c.innerHTML = SHOPPING;
   else if(t.key === 'check') c.innerHTML = renderCheck();
   else c.innerHTML = renderDay(DAYS.find(d=>d.id===t.key));
   bindBoxes();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function renderRide(ride){
+  if(!ride || !ride.length) return '';
+  let h = '<div class="grp">怎么走</div>';
+  ride.forEach(r=>{
+    const links = (r.links||[]).map(l=>`<a class="maplink" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
+    h += `<div class="card"><h3>${r.t}</h3><ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`
+       + (r.note?`<div class="muted" style="margin-top:8px">${r.note}</div>`:'')
+       + links + '</div>';
+  });
+  return h;
+}
+
+function renderShop(shop){
+  if(!shop) return '';
+  const links = (shop.links||[]).map(l=>`<a class="maplink" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
+  return `<div class="grp">逛 / 买</div><div class="card"><h3>${shop.title}</h3>${shop.html}${links}</div>`;
 }
 
 function renderDay(d){
@@ -422,7 +391,11 @@ function renderDay(d){
   return `<h2 class="daytitle">${d.title}</h2><div class="daytheme">${d.theme}</div>
   <div class="prog"><div class="bar"><div class="fill" style="width:${pct}%"></div></div><span class="num">${done}/${total}</span></div>
   ${d.note ? `<div class="note">${d.note}</div>`:''}
-  <div class="card">${rows}</div>`;
+  <div class="grp">当天行程</div>
+  <div class="card">${rows}</div>
+  ${d.id === 'd1' ? BASICS : ''}
+  ${renderRide(d.ride)}
+  ${renderShop(d.shop)}`;
 }
 
 function renderCheck(){
@@ -448,14 +421,8 @@ function bindBoxes(){
       save();
       const label = b.closest('label');
       if(label) label.classList.toggle('done', b.checked);
-      updateProg();
     };
   });
-  updateProg();
-}
-
-function updateProg(){
-  // refresh current day progress if a day panel is open
 }
 
 function resetAll(){
