@@ -353,11 +353,27 @@ function select(i){
   [...nav.children].forEach((c,j)=>c.classList.toggle('on', j===i));
   const t = tabs[i];
   const c = document.getElementById('content');
+  currentDay = (t.key !== 'overview' && t.key !== 'check') ? t.key : null;
   if(t.key === 'overview') c.innerHTML = OVERVIEW;
   else if(t.key === 'check') c.innerHTML = renderCheck();
   else c.innerHTML = renderDay(DAYS.find(d=>d.id===t.key));
   bindBoxes();
   window.scrollTo({top:0,behavior:'instant'});
+}
+
+let currentDay = null;
+
+function updateProg(){
+  if(!currentDay) return;
+  const d = DAYS.find(x=>x.id===currentDay);
+  if(!d) return;
+  const total = d.items.length;
+  let done = 0;
+  d.items.forEach((_,k)=>{ if(state[d.id+'_'+k]) done++; });
+  const fill = document.querySelector('.prog .fill');
+  const num = document.querySelector('.prog .num');
+  if(fill) fill.style.width = (total ? Math.round(done/total*100) : 0) + '%';
+  if(num) num.textContent = done + '/' + total;
 }
 
 function renderRide(ride){
@@ -421,8 +437,10 @@ function bindBoxes(){
       save();
       const label = b.closest('label');
       if(label) label.classList.toggle('done', b.checked);
+      updateProg();
     };
   });
+  updateProg();
 }
 
 function resetAll(){
